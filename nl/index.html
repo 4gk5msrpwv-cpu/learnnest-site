@@ -45,6 +45,17 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Ne
 .nav .right{display:flex;align-items:center;gap:22px}
 .nav a.link{color:var(--gray);font-size:14px;text-decoration:none}
 .nav a.link:hover{color:var(--ink)}
+.langmenu{position:relative}
+.langmenu summary{list-style:none;cursor:pointer;font-size:14px;color:var(--gray);display:flex;align-items:center;gap:5px;user-select:none;white-space:nowrap}
+.langmenu summary::-webkit-details-marker{display:none}
+.langmenu summary::before{content:"🌐";font-size:13px}
+.langmenu summary::after{content:"▾";font-size:10px;transition:transform .2s}
+.langmenu[open] summary::after{transform:rotate(180deg)}
+.langmenu summary:hover{color:var(--ink)}
+.langmenu .menu{position:absolute;right:0;top:calc(100% + 12px);background:#fff;border-radius:14px;box-shadow:0 12px 44px rgba(0,0,0,.18);padding:8px;min-width:190px;max-height:65vh;overflow:auto;display:flex;flex-direction:column;z-index:200}
+.langmenu .menu a{font-size:14px;color:var(--ink);text-decoration:none;padding:8px 14px;border-radius:9px;text-align:left;white-space:nowrap}
+.langmenu .menu a:hover{background:var(--bg-alt)}
+.langmenu .menu a.cur{color:var(--accent);font-weight:600}
 .pill{display:inline-block;background:var(--accent);color:#fff;font-size:14px;font-weight:500;padding:7px 18px;border-radius:999px;text-decoration:none}
 .pill:hover{background:var(--accent-dark)}
 section{max-width:860px;margin:0 auto;padding:110px 24px;text-align:center}
@@ -92,7 +103,8 @@ footer.site a:hover{color:var(--ink)}
   section,.alt>div,.dark>div{padding:80px 20px}
   .grid,.steps{grid-template-columns:1fr;gap:36px}
   .day{grid-template-columns:1fr;gap:34px}
-  .nav a.link.lang{display:none}
+  .nav{padding:12px 16px;gap:10px}
+  .nav .right{gap:14px}
 }
 </style>
 </head>
@@ -101,7 +113,33 @@ footer.site a:hover{color:var(--ink)}
 <nav class="nav">
   <a class="brand" href="/nl/"><img src="../assets/appicon.png" alt="LearnNest">LearnNest</a>
   <div class="right">
-    <a class="link lang" href="/">English</a>
+    <details class="langmenu">
+      <summary aria-label="Language">Nederlands</summary>
+      <div class="menu">
+        <a href="/">English</a>
+        <a href="/zh-Hans/">简体中文</a>
+        <a href="/zh-Hant/">繁體中文</a>
+        <a href="/ja/">日本語</a>
+        <a href="/ko/">한국어</a>
+        <a href="/de/">Deutsch</a>
+        <a href="/fr/">Français</a>
+        <a href="/es/">Español</a>
+        <a href="/pt-BR/">Português (Brasil)</a>
+        <a href="/it/">Italiano</a>
+        <a href="/nl/" class="cur">Nederlands</a>
+        <a href="/sv/">Svenska</a>
+        <a href="/da/">Dansk</a>
+        <a href="/nb/">Norsk bokmål</a>
+        <a href="/pl/">Polski</a>
+        <a href="/tr/">Türkçe</a>
+        <a href="/ru/">Русский</a>
+        <a href="/vi/">Tiếng Việt</a>
+        <a href="/id/">Bahasa Indonesia</a>
+        <a href="/ms/">Bahasa Melayu</a>
+        <a href="/fil/">Filipino</a>
+        <a href="/th/">ไทย</a>
+      </div>
+    </details>
     <a class="pill" href="#download">Download</a>
   </div>
 </nav>
@@ -182,6 +220,10 @@ footer.site a:hover{color:var(--ink)}
   <span><a href="https://4gk5msrpwv-cpu.github.io/privacy-pages/">Privacy</a> · <a href="https://4gk5msrpwv-cpu.github.io/privacy-pages/support/">Ondersteuning</a> · <a href="https://4gk5msrpwv-cpu.github.io/privacy-pages/terms">Voorwaarden</a></span>
   <span><a href="/">English</a></span>
 </div></footer>
+
+<script>
+document.addEventListener('click',function(e){document.querySelectorAll('.langmenu[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open')})});
+</script>
 
 </body>
 </html>
